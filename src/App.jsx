@@ -6,11 +6,26 @@ import { useState } from "react";
 import { EXAMPLES } from "./data.js";
 
 function App() {
-  const [selectedTopic, setSelectedTopic] = useState("components");
-  const content = EXAMPLES[selectedTopic];
+  const [selectedTopic, setSelectedTopic] = useState();
 
   function handleSelect(selectedBtn) {
     setSelectedTopic(selectedBtn);
+  }
+
+  let tabContent = <p>Please select a topic.</p>;
+
+  if (selectedTopic) {
+    const content = EXAMPLES[selectedTopic];
+
+    tabContent = (
+      <div id="tab-content">
+        <h3>{content.title}</h3>
+        <p>{content.description}</p>
+        <pre>
+          <code>{content.code}</code>
+        </pre>
+      </div>
+    );
   }
 
   return (
@@ -39,13 +54,7 @@ function App() {
             <TabButton onSelect={() => handleSelect("props")}>Props</TabButton>
             <TabButton onSelect={() => handleSelect("state")}>State</TabButton>
           </menu>
-          <div id="tab-content">
-            <h3>{content.title}</h3>
-            <p>{content.description}</p>
-            <pre>
-              <code>{content.code}</code>
-            </pre>
-          </div>
+          {tabContent}
         </section>
       </main>
     </div>
