@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { EXAMPLES } from "../data.js";
 import TabButton from "./TabButton.jsx";
+import Section from "./Section.jsx";
 
 export default function Examples() {
   const [selectedTopic, setSelectedTopic] = useState();
@@ -26,35 +27,34 @@ export default function Examples() {
   }
 
   return (
-    <section id="examples">
-      <h2>Examples</h2>
+    <Section title="Examples" id="examples">
       <menu>
         <TabButton
-          onSelect={() => handleSelect("components", "active")}
+          onClick={() => handleSelect("components", "active")}
           isSelected={selectedTopic === "components"}
         >
           Components
         </TabButton>
         <TabButton
-          onSelect={() => handleSelect("jsx")}
+          onClick={() => handleSelect("jsx")}
           isSelected={selectedTopic === "jsx"}
         >
           JSX
         </TabButton>
         <TabButton
-          onSelect={() => handleSelect("props")}
+          onClick={() => handleSelect("props")}
           isSelected={selectedTopic === "props"}
         >
           Props
         </TabButton>
         <TabButton
-          onSelect={() => handleSelect("state")}
+          onClick={() => handleSelect("state")}
           isSelected={selectedTopic === "state"}
         >
           State
         </TabButton>
       </menu>
       {tabContent}
-    </section>
+    </Section>
   );
 }
